@@ -34,7 +34,7 @@ links:                       # menu: each one scrolls to a section of the home p
     url: /#about
   - title: Research
     url: /#research
-  - title: Publications and Technical Reports
+  - title: Publications
     url: /#publications
   - title: Presentations
     url: /#talks
