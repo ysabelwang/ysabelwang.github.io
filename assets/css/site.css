@@ -879,3 +879,9 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 .news-item .ibtn--go:hover, .news-item .ibtn--go:focus-visible { background: var(--link-underline); border-color: var(--link-underline); color: #ffffff; }
 /* dates stay in the sans-serif body font */
 .pub__year { font-family: var(--font-body); }
+
+/* Softer cards: light grey-blue instead of pure white, so they sit closer to the 75% white blocks */
+@media screen {
+  :root { --card: #e9edf2; --border: #cfd7e1; }
+  .ibtn { background: transparent; border-color: #b7c2d0; }
+}
