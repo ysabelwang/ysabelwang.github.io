@@ -616,22 +616,15 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 @media (hover: none) and (pointer: coarse) { .carousel__controls { display: none; } }
 
 /* ---------- Presentations: ticket stub ---------- */
-/* The date sits on a slate stub cut from the tidal pattern, behind a dashed
-   tear line with a notch top and bottom. Each stub shows a different slice. */
+/* The date sits on a pale peach stub behind a dashed tear line, with a notch
+   top and bottom. */
 .talks--ticket .talk { position: relative; display: grid; grid-template-columns: 4.75rem 1fr; padding: 0; overflow: hidden; }
-.talks--ticket .talk:nth-child(2) { --x: -400px; }  .talks--ticket .talk:nth-child(3) { --x: -800px; }
-.talks--ticket .talk:nth-child(4) { --x: -1200px; } .talks--ticket .talk:nth-child(5) { --x: -1600px; }
-.talks--ticket .talk:nth-child(6) { --x: -2000px; } .talks--ticket .talk:nth-child(7) { --x: -2400px; }
-.tk__stub { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; padding: 1rem 0.3rem; color: #ffffff; text-align: center;
-  background: rgba(62, 79, 102, 0.92) url("/images/tides.svg") repeat; background-size: 2880px 960px; background-position: calc(var(--x, 0px) - 100px) -300px; }
-/* slate wash behind the date so it reads over the lines */
-.tk__stub::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 45% at 50% 50%, rgba(62, 79, 102, 0.85), rgba(62, 79, 102, 0)); }
-.tk__stub::after { content: ""; position: absolute; right: -1px; top: 0.6rem; bottom: 0.6rem; border-right: 2px dashed rgba(255, 255, 255, 0.55); }
-.tk__stub > * { position: relative; }
-.tk__mon { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #ffc78a; }
-.tk__day { font-size: 1.35rem; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; text-shadow: 0 1px 6px rgba(34, 50, 74, 0.6); }
+.tk__stub { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; padding: 1rem 0.3rem; color: var(--heading); text-align: center; background: #ffeedd; }
+.tk__stub::after { content: ""; position: absolute; right: -1px; top: 0.6rem; bottom: 0.6rem; border-right: 2px dashed #f2b98a; }
+.tk__mon { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #b45a14; }
+.tk__day { font-size: 1.35rem; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
 .tk__day { white-space: nowrap; }
-.tk__yr { margin-top: 0.25rem; padding: 0.1rem 0.45rem; border-radius: 999px; background: rgba(34, 50, 74, 0.7); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; color: #ffc78a; }
+.tk__yr { margin-top: 0.25rem; padding: 0.1rem 0.45rem; border-radius: 999px; background: #3e4f66; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; color: #ffc78a; }
 .tk__body { min-width: 0; padding: 1.15rem 1.2rem 1.3rem; }
 .tk__kind { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--kicker); }
 .tk__kind svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
