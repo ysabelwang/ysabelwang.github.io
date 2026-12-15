@@ -40,8 +40,6 @@ links:                       # menu: each one scrolls to a section of the home p
     url: /#publications
   - title: Presentations
     url: /#talks
-  - title: Data
-    url: /#data
   - title: Contact
     url: /#contact
 

@@ -61,8 +61,8 @@
   --button: #f28c38;           /* "Download CV" */
 
   --tag-ongoing: #ffc78a;
-  --tag-prep: #cfdcee;
-  --tag-review: #f7d2c4;
+  --tag-prep: #ffd27a;         /* golden, same as Publications "in prep" */
+  --tag-review: #b6e2d6;       /* teal, same as Publications "under review" */
   --tag-pub-bg: #3e4f66;
   --tag-pub-fg: #ffffff;
 
@@ -377,13 +377,26 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 .section:not(.section--alt) .card,
 .section:not(.section--alt) .talk { border: 1px solid var(--border); }
 .card__title { margin: 0.75rem 0 0.5rem; font-size: 1.2rem; line-height: 1.3; }
-.card__title a, .talk__title, .data-card__title { color: var(--heading); text-decoration: none; }
-.card__title a:hover, .talk__title:hover, .data-card__title:hover,
-.card__title a:focus, .talk__title:focus, .data-card__title:focus { text-decoration: underline; text-decoration-color: var(--link-underline); }
+.card__title a, .talk__title { color: var(--heading); text-decoration: none; }
+.card__title a:hover, .talk__title:hover,
+.card__title a:focus, .talk__title:focus { text-decoration: underline; text-decoration-color: var(--link-underline); }
 .card__title a:hover, .card__title a:focus { color: var(--link-hover); }
 .card p { margin: 0 0 0.75rem; font-size: 0.95rem; }
 .card__link { font-size: 0.95rem; font-weight: 700; }
 .card p.card__links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin: 0; }
+/* Each card carries its status color (same as Publications) as a top edge and
+   as the tint behind a small topic icon. Links sit at the bottom so a row of
+   cards lines up. */
+.rc { --c: #3e4f66; --ct: #3e4f66; --t: #e7ecf2; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+.rc--ongoing   { --c: #f28c38; --ct: #b45a14; --t: #ffeedd; }
+.rc--review    { --c: #2a8c7e; --ct: #2a8c7e; --t: #ddf2ec; }
+.rc--prep      { --c: #eba521; --ct: #8f5d00; --t: #fff5d9; }
+.rc::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--c); }
+.rc__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; }
+.rc__icon { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 2.75rem; height: 2.75rem; border-radius: 12px; background: var(--t); color: var(--ct); }
+.rc__icon svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.rc .card__title { margin-top: 0.6rem; }
+.rc p.card__links { margin-top: auto; }
 
 /* ---------- Recent News ---------- */
 /* Slate cards on the tidal wave pattern (images/tides.svg, drawn by
@@ -484,6 +497,8 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 .pub--prep{--c:#eba521;--ct:#8f5d00;--t:#fff5d9}
 .pub--review{--c:#2a8c7e;--ct:#1f6f64;--t:#ddf2ec}
 .pub--report,.pub--published{--c:#3e4f66;--t:#ffffff}
+.pub--data{--c:#6d84a3;--ct:#4a6584;--t:#eef2f7}
+.tag--data{background:#d9e2ee}
 .pub__type{color:var(--ct,var(--c))}
 .pub--prep .tag--prep{background:#ffd27a}
 .pub--review .tag--review{background:#b6e2d6}
@@ -506,7 +521,7 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
  .pub>.pub__links{grid-column:2;grid-row:1/span 3;align-self:center;margin:0;flex-direction:column;align-items:stretch}
  .pub .pchip{justify-content:space-between}
 }
-.pub a, .data-card a, .subpage a { overflow-wrap: anywhere; }
+.pub a, .subpage a { overflow-wrap: anywhere; }
 
 /* ---------- Talks ---------- */
 .talk { background: var(--card); border-radius: var(--radius); padding: 1.4rem; }
@@ -600,10 +615,36 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 .carousel__btn:disabled { visibility: hidden; }
 @media (hover: none) and (pointer: coarse) { .carousel__controls { display: none; } }
 
-/* ---------- Data ---------- */
-.data-card { max-width: 46rem; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem; }
-.data-card__title { font-size: 1.2rem; font-weight: 700; }
-.data-card p { margin: 0.5rem 0 0; font-size: 0.95rem; }
+/* ---------- Presentations: ticket stub ---------- */
+/* The date sits on a slate stub cut from the tidal pattern, behind a dashed
+   tear line with a notch top and bottom. Each stub shows a different slice. */
+.talks--ticket .talk { position: relative; display: grid; grid-template-columns: 4.75rem 1fr; padding: 0; overflow: hidden; }
+.talks--ticket .talk:nth-child(2) { --x: -400px; }  .talks--ticket .talk:nth-child(3) { --x: -800px; }
+.talks--ticket .talk:nth-child(4) { --x: -1200px; } .talks--ticket .talk:nth-child(5) { --x: -1600px; }
+.talks--ticket .talk:nth-child(6) { --x: -2000px; } .talks--ticket .talk:nth-child(7) { --x: -2400px; }
+.tk__stub { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; padding: 1rem 0.3rem; color: #ffffff; text-align: center;
+  background: rgba(62, 79, 102, 0.92) url("/images/tides.svg") repeat; background-size: 2880px 960px; background-position: calc(var(--x, 0px) - 100px) -300px; }
+/* slate wash behind the date so it reads over the lines */
+.tk__stub::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 45% at 50% 50%, rgba(62, 79, 102, 0.85), rgba(62, 79, 102, 0)); }
+.tk__stub::after { content: ""; position: absolute; right: -1px; top: 0.6rem; bottom: 0.6rem; border-right: 2px dashed rgba(255, 255, 255, 0.55); }
+.tk__stub > * { position: relative; }
+.tk__mon { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #ffc78a; }
+.tk__day { font-size: 1.35rem; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; text-shadow: 0 1px 6px rgba(34, 50, 74, 0.6); }
+.tk__day { white-space: nowrap; }
+.tk__yr { margin-top: 0.25rem; padding: 0.1rem 0.45rem; border-radius: 999px; background: rgba(34, 50, 74, 0.7); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; color: #ffc78a; }
+.tk__body { min-width: 0; padding: 1.15rem 1.2rem 1.3rem; }
+.tk__kind { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--kicker); }
+.tk__kind svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.talks--ticket .talk__title { display: block; margin-top: 0.3rem; }
+/* notches in the tear line */
+.talks--ticket .talk::before, .talks--ticket .talk::after { content: ""; position: absolute; z-index: 1; left: calc(4.75rem - 0.55rem); width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--bg); border: 1px solid var(--border); }
+.talks--ticket .talk::before { top: -0.6rem; }
+.talks--ticket .talk::after { bottom: -0.6rem; }
+/* "22–27" style ranges: smaller so they fit the stub */
+.tk__day--range { font-size: 1.05rem; }
+
+/* screen-reader-only text (the talk date, which the stub shows visually) */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- Contact footer ---------- */
 .site-footer { background: var(--footer-bg); color: var(--footer-fg); padding: 2.5rem 1.25rem; }
