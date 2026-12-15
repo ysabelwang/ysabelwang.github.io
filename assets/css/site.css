@@ -210,17 +210,16 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 /* ---------- Hero ---------- */
 /* Kept compact so the About heading is on screen before scrolling on laptops */
 .hero {
-  min-height: 17rem;
+  min-height: 15rem;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  background-color: #2b3a4e;
-  background-image: url("/images/hero-sunset.jpg");
-  background-size: cover;
-  background-position: 50% 45%;
+  background:
+    linear-gradient(to top, rgba(62, 79, 102, 0.92) 0, rgba(62, 79, 102, 0.6) 40%, rgba(62, 79, 102, 0) 75%),
+    #3e4f66 url("/images/tides.svg") 50% 40% / 2880px 960px repeat-y;
 }
 /* phones: photo, name and a short "CV" button share one compact row */
-.hero__band { background: rgba(20, 28, 40, 0.62); padding: 0.75rem 1.25rem; }
+.hero__band { padding: 1.25rem 1.25rem 1.5rem; }
 .hero__inner {
   max-width: var(--wide);
   margin: 0 auto;
@@ -237,8 +236,8 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
   border: 3px solid #ffffff;
 }
 .hero__text { flex: 1 1 auto; min-width: 0; color: #ffffff; }
-.hero__name { margin: 0; color: #ffffff; font-size: 1.4rem; line-height: 1.1; }
-.hero__subtitle { margin: 0.2rem 0 0; color: #f3ede6; font-size: 0.8rem; line-height: 1.35; }
+.hero__name { margin: 0; color: #ffffff; text-shadow: 0 1px 10px rgba(20, 28, 40, 0.6); font-size: 1.4rem; line-height: 1.1; }
+.hero__subtitle { margin: 0.2rem 0 0; color: #f3ede6; text-shadow: 0 1px 8px rgba(20, 28, 40, 0.7); font-size: 0.8rem; line-height: 1.35; }
 .button {
   display: inline-block;
   background: var(--button);
@@ -255,8 +254,8 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 .button:hover, .button:focus { color: var(--heading); background: #f6a44c; }
 
 @media (min-width: 52rem) {
-  .hero { min-height: 24rem; }
-  .hero__band { padding: 1.25rem 2.5rem; }
+  .hero { min-height: 20rem; }
+  .hero__band { padding: 2rem 2.5rem 2.5rem; }
   .hero__inner { gap: 1.5rem; }
   .button__long { display: inline; }
   .hero__photo { width: 5.5rem; height: 5.5rem; border-width: 4px; }
@@ -385,45 +384,43 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 .card p.card__links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin: 0; }
 
 /* ---------- Recent News ---------- */
-/* Distinct from the Research cards: each item is a horizontal card led by a
-   calendar-style date stamp, with an orange accent on its left edge. */
+/* Slate cards on the tidal wave pattern (images/tides.svg, drawn by
+   wave_patterns.py --tidal --web; each card covers about half a day). Each card shows the next slice of the same pattern, offset
+   by one card width plus the gap, so the row reads as one sheet of waves seen
+   through windows. The text half of each card gets a slate wash for legibility. */
+.news { container-type: inline-size; }
 .news-item {
-  display: flex;
-  gap: 1rem;
-  align-items: flex-start;
-  background: var(--card);
-  border-radius: var(--radius);
-  border-left: 5px solid var(--link-underline);
-  padding: 1.4rem 1.4rem 1.4rem 1.1rem;
-}
-.news-item__date {
-  flex: 0 0 4.25rem;
+  --card-w: calc((100cqw - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  border-radius: 10px;
+  border-radius: var(--radius);
   overflow: hidden;
-  background: #fff4ea;
-  line-height: 1.15;
+  padding: 1.3rem 1.4rem 1.5rem;
+  color: #e6ecf3;
+  background-color: #3e4f66;
+  background-image:
+    linear-gradient(to bottom, rgba(62, 79, 102, 0) 0, rgba(62, 79, 102, 0.55) 5.5rem, rgba(62, 79, 102, 0.88) 9rem),
+    url("/images/tides.svg");
+  background-size: 100% 100%, 2880px 960px;
+  background-repeat: no-repeat, repeat;
+  background-position: 0 0, calc(var(--i, 0) * -1 * (var(--card-w) + var(--gap))) -260px;
 }
-.news-item__month {
-  align-self: stretch;
-  background: var(--line);
-  color: #ffffff;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0.2rem 0;
-}
-.news-item__day { padding-top: 0.35rem; font-size: 1.35rem; font-weight: 700; color: var(--heading); white-space: nowrap; letter-spacing: -0.02em; }
-.news-item__day--range { font-size: 1.05rem; padding-top: 0.5rem; }
-.news-item__year { padding: 0.05rem 0 0.4rem; font-size: 0.75rem; font-weight: 700; color: var(--kicker); }
-.news-item__body { min-width: 0; }
-.news-item__kind { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--kicker); }
-.news-item__title { display: inline-block; margin-top: 0.15rem; font-size: 1.1rem; font-weight: 700; line-height: 1.3; color: var(--heading); text-decoration: none; }
-.news-item__title:hover, .news-item__title:focus { color: var(--link-hover); text-decoration: underline; text-decoration-color: var(--link-underline); }
+.news-item:nth-child(2) { --i: 1; }  .news-item:nth-child(3) { --i: 2; }
+.news-item:nth-child(4) { --i: 3; }  .news-item:nth-child(5) { --i: 4; }
+.news-item:nth-child(6) { --i: 5; }  .news-item:nth-child(7) { --i: 6; }
+.news-item:nth-child(8) { --i: 7; }  .news-item:nth-child(9) { --i: 8; }
+/* sunset stripe along the top edge */
+.news-item::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, #f05a1a, #f28c38 40%, #ffc78a); }
+.news-item__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; }
+.news-item__kind { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.35rem; padding: 0.2rem 0.6rem 0.2rem 0.45rem; border-radius: 999px; background: rgba(34, 50, 74, 0.7); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #ffc78a; white-space: nowrap; }
+.news-item__kind svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.news-item__date { text-align: right; line-height: 1; white-space: nowrap; text-shadow: 0 1px 6px rgba(34, 50, 74, 0.6); }
+.news-item__day { display: block; font-size: 2.6rem; font-weight: 700; letter-spacing: -0.03em; color: #ffffff; }
+.news-item__day--range { font-size: 2rem; }
+.news-item__month { display: block; margin-top: 0.3rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #ffc78a; }
+.news-item__title { display: inline-block; margin-top: 1.6rem; font-size: 1.15rem; font-weight: 700; line-height: 1.3; color: #ffffff; text-decoration: none; }
+.news-item__title:hover, .news-item__title:focus { color: #ffffff; text-decoration: underline; text-decoration-color: var(--link-underline); text-decoration-thickness: 2px; }
 .news-item p { margin: 0.4rem 0 0; font-size: 0.95rem; }
 
 /* ---------- Featured article (research pages) ---------- */
@@ -588,10 +585,11 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 /* ---------- Sub-pages (project pages, About me, posters) ---------- */
 .page-strip {
   height: 8.75rem;
-  background-color: #2b3a4e;
-  background-image: url("/images/hero-sunset.jpg");
-  background-size: cover;
-  background-position: 50% 45%;
+  background-image: url("/images/tides.svg");
+  background-color: #3e4f66;
+  background-repeat: repeat-y;
+  background-size: 2880px 960px;
+  background-position: 50% 30%;
 }
 .is-subpage { background: var(--alt); }
 .subpage { max-width: var(--measure); margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
@@ -698,3 +696,5 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
   .carousel__controls { display: none; }
   body { font-size: 11pt; }
 }
+
+.site-footer { background: linear-gradient(rgba(62, 79, 102, 0.72), rgba(62, 79, 102, 0.72)), #3e4f66 url("/images/tides.svg") 50% 0 / 2880px 960px repeat-y; }
