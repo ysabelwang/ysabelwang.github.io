@@ -903,3 +903,16 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 @media screen and (min-width: 52rem) {
   .subpage:has(.tabs), .subpage:has(.poster-only) { max-width: min(var(--wide), calc(100% - 4rem)); }
 }
+
+/* Script shown on its own page (Code to generate the background graphic) */
+.code-block {
+  background: #22324a;
+  color: #eef2f7;
+  border-radius: 12px;
+  padding: 1.1rem 1.25rem;
+  overflow-x: auto;
+  font: 0.86rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  tab-size: 4;
+}
+.code-block code { font: inherit; background: none; color: inherit; padding: 0; white-space: pre; }
+.subpage:has(.code-block) { max-width: min(var(--wide), calc(100% - 2rem)); }
