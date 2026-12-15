@@ -774,3 +774,54 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 }
 
 .site-footer { background: linear-gradient(rgba(62, 79, 102, 0.72), rgba(62, 79, 102, 0.72)), #3e4f66 url("/images/tides.svg") 50% 0 / 2880px 960px repeat-y; }
+
+/* ---------- Draft: fixed wave background + glass section blocks ----------
+   The tide pattern sits on one fixed layer behind the whole page and never
+   moves when you scroll. Every section is a semi-transparent rounded block
+   floating over it, with a strip of waves showing between blocks.
+   (A fixed pseudo-element, not background-attachment: fixed, which iOS ignores.) */
+@media screen {
+  body, .is-subpage { background: #3e4f66; }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: #3e4f66 url("/images/tides.svg") 50% 0 / 2880px 960px repeat;
+  }
+
+  /* hero and footer: no fill of their own, the waves show straight through */
+  .hero { background: none; min-height: 13rem; }
+  .site-footer { background: rgba(34, 50, 74, 0.55); }
+  .page-strip { background: none; height: 6rem; }
+
+  /* the blocks */
+  .section, .section--alt, .section--tide, #about { background: none; padding: 0 0.75rem; }
+  .section > .wrap, .subpage {
+    background: rgba(255, 255, 255, 0.88);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 18px;
+    box-shadow: 0 6px 30px rgba(20, 28, 40, 0.18);
+    padding: 1.75rem 1.25rem 2rem;
+  }
+  .section + .section, .hero + .section { margin-top: 1.25rem; }
+  main { padding-bottom: 1.25rem; }
+  .subpage { margin: 0 auto 1.25rem; }
+
+  /* News keeps its slate identity but as a darker glass block */
+  .section--tide > .wrap { background: rgba(34, 50, 74, 0.72); border-color: rgba(255, 255, 255, 0.2); }
+  .section--tide .news-item { background: rgba(62, 79, 102, 0.8); }
+
+  /* cards inside a white block get a hairline edge */
+  .section .card, .section .talk { border: 1px solid var(--border); }
+
+  @media (min-width: 52rem) {
+    .section, .section--alt, .section--tide, #about { padding: 0 2rem; }
+    .section > .wrap, .subpage { padding: 2.5rem 3rem 3rem; }
+    .section + .section, .hero + .section { margin-top: 2rem; }
+    main { padding-bottom: 2rem; }
+    .subpage { margin-bottom: 2rem; }
+  }
+}
