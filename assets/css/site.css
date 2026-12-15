@@ -622,25 +622,14 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 .carousel__btn:disabled { visibility: hidden; }
 @media (hover: none) and (pointer: coarse) { .carousel__controls { display: none; } }
 
-/* ---------- Presentations: ticket stub ---------- */
-/* The date sits on a peach stub. Peach deepens with recency: the newest talk
-   (first card) is darkest, then each older one a step lighter. */
-.talks--ticket .talk { position: relative; display: grid; grid-template-columns: 4.75rem 1fr; padding: 0; overflow: hidden; }
-.tk__stub { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; padding: 1rem 0.3rem; color: var(--heading); text-align: center; background: var(--stub, #fff3e8); }
-.talks--ticket .talk:nth-child(1) { --stub: #f9bf8f; }
-.talks--ticket .talk:nth-child(2) { --stub: #fbd0ab; }
-.talks--ticket .talk:nth-child(3) { --stub: #fde0c7; }
-.talks--ticket .talk:nth-child(4) { --stub: #feebdb; }
-.tk__mon { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8f3f10; }
-.tk__day { font-size: 1.35rem; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
-.tk__day { white-space: nowrap; }
-.tk__yr { margin-top: 0.25rem; padding: 0.1rem 0.45rem; border-radius: 999px; background: #3e4f66; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; color: #ffc78a; }
-.tk__body { min-width: 0; padding: 1.15rem 1.2rem 1.3rem; }
+/* ---------- Presentations: slate header with type and date ---------- */
+.talks--header .talk { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.talk__band { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.7rem 1.2rem; background: #3e4f66; }
+.talk__band .tk__kind { color: #ffc78a; }
+.talk__date { font-size: 0.8rem; font-weight: 700; color: #ffffff; white-space: nowrap; }
+.talk__body { padding: 1rem 1.2rem 1.3rem; }
 .tk__kind { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--kicker); }
 .tk__kind svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.talks--ticket .talk__title { display: block; margin-top: 0.3rem; }
-/* "22–27" style ranges: smaller so they fit the stub */
-.tk__day--range { font-size: 1.05rem; }
 
 /* screen-reader-only text (the talk date, which the stub shows visually) */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
