@@ -424,11 +424,10 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
   background-color: rgba(62, 79, 102, 0.9);
   background-image:
     linear-gradient(to bottom, rgba(62, 79, 102, 0) 0, rgba(62, 79, 102, 0.35) 5.5rem, rgba(62, 79, 102, 0.6) 9rem),
-    linear-gradient(rgba(62, 79, 102, 0.0625), rgba(62, 79, 102, 0.0625)),  /* tides.svg lines are 80% white; this thin slate layer brings them to 75% (0.8 x 0.9375) */
-    url("/images/tides.svg");
-  background-size: 100% 100%, 100% 100%, 2880px 960px;
-  background-repeat: no-repeat, no-repeat, repeat;
-  background-position: 0 0, 0 0, calc(var(--i, 0) * -1 * (var(--card-w) + var(--gap))) -260px;
+    url("/images/tides-cards.svg");   /* same pattern as tides.svg, lines at 75% instead of 80% */
+  background-size: 100% 100%, 2880px 960px;
+  background-repeat: no-repeat, repeat;
+  background-position: 0 0, calc(var(--i, 0) * -1 * (var(--card-w) + var(--gap))) -260px;
 }
 .news-item:nth-child(2) { --i: 1; }  .news-item:nth-child(3) { --i: 2; }
 .news-item:nth-child(4) { --i: 3; }  .news-item:nth-child(5) { --i: 4; }
