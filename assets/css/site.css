@@ -895,3 +895,11 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 @media (prefers-color-scheme: dark) {
   html { background: #3e4f66; }
 }
+
+/* Pages with section tabs use the full homepage block width, so the rail and the text sit side by side comfortably */
+@media screen {
+  .subpage:has(.tabs) { max-width: var(--wide); }
+}
+@media screen and (min-width: 52rem) {
+  .subpage:has(.tabs) { max-width: min(var(--wide), calc(100% - 4rem)); }
+}
