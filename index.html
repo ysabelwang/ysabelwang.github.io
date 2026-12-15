@@ -61,7 +61,8 @@ home: true
 <section class="section section--alt" id="news">
   <div class="wrap">
     <h2 class="section__title">Recent News</h2>
-    <ul class="news">
+    <div class="carousel carousel--news" data-carousel>
+    <ul class="news carousel__track" id="news-track" tabindex="0" aria-label="Recent news, scroll sideways for more">
       <li class="news-item">
         <span class="news-item__date"><span class="news-item__month">Sep</span><span class="news-item__day">3</span><span class="news-item__year">2026</span></span>
         <div class="news-item__body">
@@ -87,37 +88,48 @@ home: true
         </div>
       </li>
     </ul>
+    <div class="carousel__controls" hidden>
+      <button type="button" class="carousel__btn" data-dir="-1" aria-controls="news-track" aria-label="Previous news items"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="carousel__btn" data-dir="1" aria-controls="news-track" aria-label="Next news items"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    </div>
   </div>
 </section>
 
 <section class="section" id="research">
   <div class="wrap">
     <h2 class="section__title">Research</h2>
-    <div class="cards">
-      <article class="card">
+    <div class="carousel carousel--cards" data-carousel>
+    <div class="cards carousel__track" id="research-track" role="list" tabindex="0" aria-label="Research projects, scroll sideways for more">
+      <article class="card" role="listitem">
         <span class="tag tag--ongoing">Ongoing</span>
         <h3 class="card__title"><a href="/research/swot/">Internal tides at Cape Hatteras and SWOT verification</a></h3>
         <p>Correcting SWOT altimetry for internal tides with CPIES observations, then studying submesoscale processes.</p>
         <p class="card__links"><a class="card__link" href="/files/poecr26_poster.pdf" target="_blank" rel="noopener">Poster</a> <a class="card__link" href="/research/swot/">More info &rarr;</a></p>
       </article>
-      <article class="card">
+      <article class="card" role="listitem">
         <span class="tag tag--review">Under review</span>
         <h3 class="card__title"><a href="/research/warm-core-rings/">Recent impact of warm core rings</a></h3>
         <p>How warm core rings draw shelf water off the shelf as streamers, 2021&ndash;2025.</p>
         <p class="card__links"><a class="card__link" href="/files/osm26_PS24D-1772.pdf" target="_blank" rel="noopener">Poster</a> <a class="card__link" href="/research/warm-core-rings/">More info &rarr;</a></p>
       </article>
-      <article class="card">
+      <article class="card" role="listitem">
         <span class="tag tag--prep">Paper in prep</span>
         <h3 class="card__title"><a href="/research/dense-water/">Formation and fate of a dense water mass</a></h3>
         <p>A coastal dense water mass formed during the 2021 Texas winter storms.</p>
         <p class="card__links"><a class="card__link" href="/research/dense-water/">More info &rarr;</a></p>
       </article>
-      <article class="card">
+      <article class="card" role="listitem">
         <span class="tag tag--published">Published 2022</span>
         <h3 class="card__title"><a href="/research/harmful-algal-blooms/">Connectivity of harmful algal blooms</a></h3>
         <p>Clustering of Paralytic Shellfish Toxin events among coastal embayments.</p>
         <p class="card__links"><a class="card__link" href="https://doi.org/10.1016/j.hal.2021.102147">Paper</a> <a class="card__link" href="/research/harmful-algal-blooms/">More info &rarr;</a></p>
       </article>
+    </div>
+    <div class="carousel__controls" hidden>
+      <button type="button" class="carousel__btn" data-dir="-1" aria-controls="research-track" aria-label="Previous research projects"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="carousel__btn" data-dir="1" aria-controls="research-track" aria-label="Next research projects"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
     </div>
   </div>
 </section>
@@ -137,7 +149,8 @@ home: true
 <section class="section" id="talks">
   <div class="wrap">
     <h2 class="section__title">Recent presentations</h2>
-    <ul class="talks">
+    <div class="carousel carousel--talks" data-carousel>
+    <ul class="talks carousel__track" id="talks-track" tabindex="0" aria-label="Recent presentations, scroll sideways for more">
       <li class="talk">
         <span class="talk__meta">2026 &middot; Poster</span><br>
         <a class="talk__title" href="/conferences/poecr2026.html">PO Early Career Researcher Symposium</a>
@@ -163,6 +176,11 @@ home: true
         <p>Characteristics and environmental effects of a warm core ring crossing the New England Seamount Chain.</p>
       </li>
     </ul>
+    <div class="carousel__controls" hidden>
+      <button type="button" class="carousel__btn" data-dir="-1" aria-controls="talks-track" aria-label="Previous presentations"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="carousel__btn" data-dir="1" aria-controls="talks-track" aria-label="Next presentations"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    </div>
   </div>
 </section>
 

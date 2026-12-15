@@ -371,11 +371,6 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 .timeline .tag { margin-top: 0.4rem; }
 
 /* ---------- Research cards ---------- */
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  gap: 1.25rem;
-}
 .card { background: var(--card); border-radius: var(--radius); padding: 1.4rem; }
 /* cards sitting on a white section get a hairline edge so they don't dissolve into it */
 .section:not(.section--alt) .card,
@@ -392,14 +387,6 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 /* ---------- Recent News ---------- */
 /* Distinct from the Research cards: each item is a horizontal card led by a
    calendar-style date stamp, with an orange accent on its left edge. */
-.news {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
-  gap: 1.25rem;
-}
 .news-item {
   display: flex;
   gap: 1rem;
@@ -471,22 +458,83 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 .pubs a, .data-card a, .subpage a { overflow-wrap: anywhere; }
 
 /* ---------- Talks ---------- */
-.talks {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-  gap: 1.25rem;
-}
-/* laptops and up: a 2 x 2 grid, so four talks never leave one card alone on a row */
-@media (min-width: 52rem) { .talks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .talk { background: var(--card); border-radius: var(--radius); padding: 1.4rem; }
 .talk__meta { font-size: 0.875rem; color: var(--text-muted); }
 .talk__title { display: inline-block; margin-top: 0.15rem; font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
 /* kept to one line: short place names, slightly smaller text, and an ellipsis as a last resort on very narrow phones */
 .talk__where { display: block; margin-top: 0.2rem; font-size: 0.82rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .talk p { margin: 0.4rem 0 0; font-size: 0.95rem; }
+
+/* ---------- Carousels (News, Research, Presentations) ---------- */
+/* A sideways-scrolling row of cards. Touch and trackpads swipe it natively;
+   cards snap into place, and the next card peeks in from the right edge so it
+   is obvious there is more. --per-view sets how many cards fit: the .25 or
+   .15 left over is the peek. Arrow buttons (added by JS) and the keyboard
+   cover mice that can't scroll sideways. Every card stays in the page, so
+   screen readers and Ctrl+F still find all of them. */
+.carousel { --gap: 1.25rem; --per-view: 1.15; position: relative; }
+/* talks a touch wider on phones so the one-line .talk__where still fits at 360px */
+.carousel--talks { --per-view: 1.1; }
+.carousel__track {
+  list-style: none;
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  /* room for card borders and the focus ring, which overflow would otherwise clip */
+  margin: -0.35rem;
+  padding: 0.35rem;
+  scroll-padding-inline: 0.35rem;
+}
+.carousel__track::-webkit-scrollbar { display: none; }
+.carousel__track > * {
+  flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.carousel__track:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: var(--radius); }
+@media (min-width: 40rem) {
+  .carousel { --per-view: 1.6; }
+  .carousel--cards, .carousel--talks { --per-view: 2.25; }
+}
+@media (min-width: 60rem) {
+  .carousel { --per-view: 2.25; }
+  .carousel--cards { --per-view: 3.25; }
+}
+/* three talks across only once each is wide enough for its one-line place and date */
+@media (min-width: 72rem) { .carousel--talks { --per-view: 3.25; } }
+/* soften whichever edge has a cut-off card, while there is more to see that way */
+.carousel { --fade-l: #000; --fade-r: #000; }
+.carousel--more { --fade-r: transparent; }
+.carousel--back { --fade-l: transparent; }
+.carousel--more .carousel__track, .carousel--back .carousel__track {
+  -webkit-mask-image: linear-gradient(to right, var(--fade-l), #000 2.5rem, #000 calc(100% - 2.5rem), var(--fade-r));
+  mask-image: linear-gradient(to right, var(--fade-l), #000 2.5rem, #000 calc(100% - 2.5rem), var(--fade-r));
+}
+.carousel__controls { display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 1rem; }
+.carousel__controls[hidden] { display: none; }
+.carousel__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--heading);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.carousel__btn svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.carousel__btn:hover:not(:disabled) { background: var(--link-underline); border-color: var(--link-underline); color: #ffffff; }
+.carousel__btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.carousel__btn:disabled { opacity: 0.4; cursor: default; }
+.section--alt .carousel__btn { border-color: #c9d3de; }
 
 /* ---------- Data ---------- */
 .data-card { max-width: 46rem; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem; }
@@ -632,5 +680,8 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
   .hero__band { background: none; }
   .hero__name, .hero__subtitle, .hero__text { color: #000000; }
   .collapsible-section details > * { display: block; }
+  .carousel__track { flex-wrap: wrap; overflow: visible; }
+  .carousel__track > * { flex-basis: 45%; }
+  .carousel__controls { display: none; }
   body { font-size: 11pt; }
 }
