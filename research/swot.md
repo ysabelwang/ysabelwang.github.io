@@ -8,7 +8,7 @@ back_url: /#research
 back_label: Back to Research
 ---
 
-<p class="link-row"><a href="/conferences/poecr2026.html">PO ECR 2026 poster &rarr;</a> <a href="https://doi.org/10.5281/zenodo.16852799">CPIES dataset</a> <a href="https://doi.org/10.5281/zenodo.16851887">Technical report</a></p>
+<p class="link-row"><a href="/conferences/poecr2026.html">See what I presented at the 2026 Physical Oceanography Early Career Research Symposium &rarr;</a> <a href="https://doi.org/10.5281/zenodo.16852799">CPIES dataset</a> <a href="https://doi.org/10.5281/zenodo.16851887">Technical report</a></p>
 
 <h2 class="feature__heading">In the news</h2>
 <a class="feature" href="https://oceanobservatories.org/2024/06/hot-wash-pioneer-adjacent-pies-deployments/" target="_blank" rel="noopener">

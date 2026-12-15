@@ -84,7 +84,7 @@ h1, h2, h3, .hero__name, .site-title, .card__title, .talk__title, .news-item__ti
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-behavior: smooth;     /* fallback; the menu's quick scroll is in _includes/scripts.html */
+  /* No CSS smooth scrolling: links from other pages (Back to Research) land on the section at once; the menu's quick scroll is in _includes/scripts.html */
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
@@ -896,10 +896,10 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
   html { background: #3e4f66; }
 }
 
-/* Pages with section tabs use the full homepage block width, so the rail and the text sit side by side comfortably */
+/* Pages with section tabs, and poster pages, use the full homepage block width */
 @media screen {
-  .subpage:has(.tabs) { max-width: var(--wide); }
+  .subpage:has(.tabs), .subpage:has(.poster-only) { max-width: var(--wide); }
 }
 @media screen and (min-width: 52rem) {
-  .subpage:has(.tabs) { max-width: min(var(--wide), calc(100% - 4rem)); }
+  .subpage:has(.tabs), .subpage:has(.poster-only) { max-width: min(var(--wide), calc(100% - 4rem)); }
 }

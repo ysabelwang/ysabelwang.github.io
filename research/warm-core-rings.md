@@ -8,7 +8,7 @@ back_url: /#research
 back_label: Back to Research
 ---
 
-<p class="link-row"><a href="/conferences/osm2026.html">See my OSM 2026 poster on this work &rarr;</a></p>
+<p class="link-row"><a href="/conferences/osm2026.html">See what I presented at the Ocean Sciences Meeting 2026 &rarr;</a></p>
 
 <div class="tabs" data-tabs>
 
