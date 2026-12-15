@@ -805,7 +805,7 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
   /* the blocks */
   .section, .section--alt, .section--tide, #about { background: none; padding: 0 0.75rem; }
   .section > .wrap, .subpage {
-    background: rgba(255, 255, 255, 0.75);
+    background: rgba(255, 255, 255, 0.7);
     -webkit-backdrop-filter: blur(3px);
     backdrop-filter: blur(3px);
     border: 1px solid rgba(255, 255, 255, 0.5);
