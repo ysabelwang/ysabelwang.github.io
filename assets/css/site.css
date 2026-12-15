@@ -479,6 +479,8 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
   grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
   gap: 1.25rem;
 }
+/* laptops and up: a 2 x 2 grid, so four talks never leave one card alone on a row */
+@media (min-width: 52rem) { .talks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .talk { background: var(--card); border-radius: var(--radius); padding: 1.4rem; }
 .talk__meta { font-size: 0.875rem; color: var(--text-muted); }
 .talk__title { display: inline-block; margin-top: 0.15rem; font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
