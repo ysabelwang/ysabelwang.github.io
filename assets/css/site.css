@@ -400,6 +400,7 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 .talk { background: var(--card); border-radius: var(--radius); padding: 1.4rem; }
 .talk__meta { font-size: 0.875rem; color: var(--text-muted); }
 .talk__title { display: inline-block; margin-top: 0.15rem; font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
+.talk__where { display: block; margin-top: 0.2rem; font-size: 0.9rem; color: var(--text-muted); }
 .talk p { margin: 0.4rem 0 0; font-size: 0.95rem; }
 
 /* ---------- Data ---------- */
@@ -453,6 +454,7 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 .subpage__tag { margin: 1.75rem 0 0.5rem; }
 .subpage__title { margin: 1.5rem 0 1.25rem; font-size: 2rem; line-height: 1.15; }
 .subpage__tag + .subpage__title { margin-top: 0; }
+.subpage__subtitle { margin: -0.6rem 0 1.5rem; font-size: 1.05rem; color: var(--text-muted); }
 @media (min-width: 52rem) {
   .subpage { padding: 3rem 2.5rem 4.5rem; }
   .subpage__title { font-size: 2.5rem; }

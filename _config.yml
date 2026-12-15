@@ -34,9 +34,9 @@ links:                       # menu: each one scrolls to a section of the home p
     url: /#about
   - title: Research
     url: /#research
-  - title: Publications
+  - title: Publications and Datasets
     url: /#publications
-  - title: Talks
+  - title: Presentations
     url: /#talks
   - title: Data
     url: /#data

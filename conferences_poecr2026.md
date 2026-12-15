@@ -3,7 +3,8 @@ layout: page
 permalink: /conferences/poecr2026.html
 title: 2026 Physical Oceanography Early Career Research Symposium
 back_url: /#talks
-back_label: Back to Talks
+subtitle: "URI Graduate School of Oceanography, Narragansett, RI, USA &middot; September 3, 2026"
+back_label: Back to Recent presentations
 wide: true
 ---
 <div class="collapsible-wrapper">
