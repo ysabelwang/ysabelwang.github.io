@@ -870,3 +870,12 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
     .subpage { margin-bottom: 2rem; }
   }
 }
+
+/* Arrow button at the foot of News and Presentations cards (same .ibtn--go as Research) */
+.news-item, .talks--header .talk__body { display: flex; flex-direction: column; }
+.talks--header .talk__body { flex: 1 1 auto; }
+.news-item p.card__links, .talk p.card__links { display: flex; margin: auto 0 0; padding-top: 0.9rem; }
+.news-item .ibtn { background: transparent; border-color: rgba(255, 255, 255, 0.45); color: #ffffff; }
+.news-item .ibtn--go:hover, .news-item .ibtn--go:focus-visible { background: var(--link-underline); border-color: var(--link-underline); color: #ffffff; }
+/* dates stay in the sans-serif body font */
+.pub__year { font-family: var(--font-body); }
