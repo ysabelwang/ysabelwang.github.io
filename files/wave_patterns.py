@@ -1,5 +1,4 @@
 # Generate the tidal pattern seen in the background on ysabelwang.github.io
-# Created and published with Claude
 
 import numpy as np
 import matplotlib.pyplot as plt
