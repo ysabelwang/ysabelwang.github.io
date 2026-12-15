@@ -894,7 +894,7 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 }
 /* cards on the light blocks are see-through too, so the waves show faintly behind them */
 @media screen {
-  .section .card, .section .talk { background: rgba(240, 243, 247, 0.55); }
+  .section .card, .section .talk { background: rgba(240, 243, 247, 0.5); }
 }
 
 /* Signal to dark-mode extensions (Noir, Dark Reader) that the site already has its own dark look,
