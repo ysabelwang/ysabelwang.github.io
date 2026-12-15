@@ -784,11 +784,16 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
    (A fixed pseudo-element, not background-attachment: fixed, which iOS ignores.) */
 @media screen {
   body, .is-subpage { background: #3e4f66; }
+  body > main, body > .site-footer, body > .page-strip, body > .subpage { position: relative; z-index: 1; }
+  /* the wave layer sits at z-index 0 (not -1) so nothing that repaints the page background,
+     such as a phone dark-mode extension, can cover it; the page content is lifted above it */
+  html { background: #3e4f66; }
   body::before {
     content: "";
     position: fixed;
     inset: 0;
-    z-index: -1;
+    z-index: 0;
+    pointer-events: none;
     background: #3e4f66 url("/images/tides.svg") 50% 0 / 2880px 960px repeat;
   }
 
@@ -890,4 +895,10 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 /* cards on the light blocks are see-through too, so the waves show faintly behind them */
 @media screen {
   .section .card, .section .talk { background: rgba(240, 243, 247, 0.55); }
+}
+
+/* Signal to dark-mode extensions (Noir, Dark Reader) that the site already has its own dark look,
+   so they leave it alone. Same colours in both schemes. */
+@media (prefers-color-scheme: dark) {
+  html { background: #3e4f66; }
 }
