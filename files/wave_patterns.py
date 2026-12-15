@@ -1,4 +1,4 @@
-# Generate the tidal pattern seen in the header on ysabelwang.github.io
+# Generate the tidal pattern seen in the background on ysabelwang.github.io
 # Created and published with Claude
 
 import numpy as np
