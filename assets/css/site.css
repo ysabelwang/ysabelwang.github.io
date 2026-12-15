@@ -74,6 +74,8 @@
 }
 
 /* ---------- Base ---------- */
+/* one colour design: opt out of browsers' automatic dark mode, which recolours the waves and blocks */
+:root { color-scheme: light dark; }
 h1, h2, h3, .hero__name, .site-title, .card__title, .talk__title, .news-item__title,
 .pub__title, .ledger__y, .site-footer__title, .timeline__degree { font-family: var(--font-head); }
 
