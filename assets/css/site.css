@@ -696,47 +696,41 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 
 .link-row { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; }
 
-/* ---------- Collapsible sections (<details>, About me and poster pages) ---------- */
-.collapsible-wrapper { margin: 1.25rem 0; }
-.collapsible-section { margin: 0 0 1rem; }
-.collapsible-section details {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--card);
-  overflow: hidden;
+/* ---------- Section tabs (About me and poster pages) ----------
+   Each page section is a <section class="tabs__panel" data-tab="Short label">.
+   The script in _includes/scripts.html builds the slate side rail from those labels;
+   without the script every section simply shows, one after another. */
+.tabs { margin: 1.5rem 0 0; }
+.tabs__panel { margin: 0 0 1.25rem; }
+.tabs__h { margin: 0 0 1rem; font-size: 1.35rem; line-height: 1.25; }
+.tabs__meta { display: block; margin-top: 0.2rem; font-family: var(--font-body); font-size: 0.85rem; font-weight: 500; color: var(--text-muted); }
+.tabs__body p:last-child { margin-bottom: 0.75rem; }
+.tabs__body img { display: block; margin: 0.75rem auto; border-radius: 4px; }
+.tabs__body a { overflow-wrap: anywhere; }
+.tabs__rail { display: none; }
+@media screen {
+  .tabs.is-ready { display: grid; grid-template-columns: 1fr; gap: 1.1rem; align-items: start; }
+  .tabs.is-ready .tabs__rail {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.15rem;
+    background: #3e4f66; border-radius: var(--radius); padding: 0.5rem;
+  }
+  .tabs__tab {
+    display: flex; gap: 0.6rem; align-items: baseline;
+    padding: 0.6rem 0.75rem; border: 0; border-radius: 9px; background: none; cursor: pointer;
+    color: #e6ecf3; font: 600 0.95rem/1.3 var(--font-body); text-align: left;
+  }
+  .tabs__n { font-size: 0.75rem; font-weight: 700; color: #ffc78a; }
+  .tabs__tab:hover { color: #ffc78a; }
+  .tabs__tab[aria-selected="true"] { background: var(--link-underline); color: #ffffff; }
+  .tabs__tab[aria-selected="true"] .tabs__n { color: #ffffff; }
+  .tabs__tab:focus-visible { outline: 2px solid #ffc78a; outline-offset: 1px; }
+  .tabs.is-ready .tabs__panel { min-width: 0; margin: 0; background: rgba(240, 243, 247, 0.55); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.25rem 0.5rem; }
+  .tabs.is-ready .tabs__panel[hidden] { display: none; }
 }
-.collapsible-section summary {
-  padding: 0.85rem 2.75rem 0.85rem 1rem;
-  font-size: 1.15rem;
-  font-weight: 700;
-  line-height: 1.35;
-  color: var(--heading);
-  cursor: pointer;
-  list-style: none;
-  position: relative;
-  border-left: 4px solid var(--link-underline);
+@media screen and (min-width: 52rem) {
+  .tabs.is-ready { grid-template-columns: 14rem minmax(0, 1fr); gap: 1.25rem; }
+  .tabs.is-ready .tabs__rail { display: flex; flex-direction: column; position: sticky; top: calc(var(--header-h) + 1rem); }
 }
-.collapsible-section summary::-webkit-details-marker { display: none; }
-.collapsible-section summary::after {
-  content: "";
-  position: absolute;
-  right: 1.1rem;
-  top: 50%;
-  width: 0.55rem;
-  height: 0.55rem;
-  border-right: 2px solid var(--heading);
-  border-bottom: 2px solid var(--heading);
-  transform: translateY(-70%) rotate(45deg);
-  transition: transform 0.15s ease;
-}
-.collapsible-section details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
-.collapsible-section details[open] summary { border-bottom: 1px solid var(--border); }
-.collapsible-section summary:hover { color: var(--link-hover); }
-.collapsible-section summary:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
-.collapsible-content { padding: 1.1rem 1rem 0.5rem; }
-.collapsible-content p:last-child { margin-bottom: 0.75rem; }
-.collapsible-content img { display: block; margin: 0.75rem auto; border-radius: 4px; }
-.collapsible-content a { overflow-wrap: anywhere; }
 .indented { text-indent: 1.5em; }
 
 /* ---------- Embedded PDFs / figures ---------- */
@@ -768,7 +762,6 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
   .hero { min-height: 0; background: none; }
   .hero__band { background: none; }
   .hero__name, .hero__subtitle, .hero__text { color: #000000; }
-  .collapsible-section details > * { display: block; }
   .carousel__track { flex-wrap: wrap; overflow: visible; }
   .carousel__track > * { flex-basis: 45%; }
   .carousel__controls { display: none; }

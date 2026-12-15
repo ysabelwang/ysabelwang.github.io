@@ -106,3 +106,60 @@
     });
   })();
 </script>
+
+<script>
+  // Section tabs on About me and the poster pages: build the slate side rail from each
+  // <section class="tabs__panel" data-tab="Label"> and show one section at a time.
+  // Links to #section-id open that tab. Without this script every section shows.
+  (function () {
+    document.querySelectorAll('[data-tabs]').forEach(function (box, b) {
+      var panels = Array.prototype.slice.call(box.querySelectorAll(':scope > .tabs__panel'));
+      if (panels.length < 2) return;
+      var rail = document.createElement('div');
+      rail.className = 'tabs__rail';
+      rail.setAttribute('role', 'tablist');
+      rail.setAttribute('aria-label', 'Sections');
+      var tabs = panels.map(function (panel, i) {
+        var tab = document.createElement('button');
+        tab.type = 'button';
+        tab.className = 'tabs__tab';
+        tab.id = 'tab-' + b + '-' + i;
+        tab.setAttribute('role', 'tab');
+        tab.setAttribute('aria-controls', panel.id);
+        tab.innerHTML = '<span class="tabs__n">' + (i < 9 ? '0' : '') + (i + 1) + '</span><span></span>';
+        tab.lastChild.textContent = panel.getAttribute('data-tab') || panel.querySelector('.tabs__h').textContent;
+        panel.setAttribute('role', 'tabpanel');
+        panel.setAttribute('aria-labelledby', tab.id);
+        tab.addEventListener('click', function () {
+          show(i);
+          if (history.replaceState) history.replaceState(null, '', '#' + panel.id);
+        });
+        tab.addEventListener('keydown', function (e) {
+          var k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+          if (!k) return;
+          e.preventDefault();
+          var j = (i + k + panels.length) % panels.length;
+          show(j); tabs[j].focus();
+        });
+        rail.appendChild(tab);
+        return tab;
+      });
+      function show(i) {
+        panels.forEach(function (p, j) { p.hidden = j !== i; });
+        tabs.forEach(function (t, j) {
+          t.setAttribute('aria-selected', j === i ? 'true' : 'false');
+          t.tabIndex = j === i ? 0 : -1;
+        });
+      }
+      function fromHash() {
+        var id = decodeURIComponent(location.hash.slice(1));
+        for (var i = 0; i < panels.length; i++) if (panels[i].id === id) return i;
+        return -1;
+      }
+      box.insertBefore(rail, box.firstChild);
+      box.classList.add('is-ready');
+      show(Math.max(0, fromHash()));
+      window.addEventListener('hashchange', function () { var i = fromHash(); if (i >= 0) show(i); });
+    });
+  })();
+</script>
