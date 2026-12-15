@@ -885,3 +885,7 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
   :root { --card: #e9edf2; --border: #cfd7e1; }
   .ibtn { background: transparent; border-color: #b7c2d0; }
 }
+/* cards on the light blocks are see-through too, so the waves show faintly behind them */
+@media screen {
+  .section .card, .section .talk { background: rgba(240, 243, 247, 0.55); }
+}
