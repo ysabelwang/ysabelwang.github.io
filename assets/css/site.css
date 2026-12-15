@@ -272,6 +272,9 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 /* ---------- Sections ---------- */
 .section { padding: 3.5rem 1.25rem; }
 .section--alt { background: var(--alt); }
+/* full-width slate band on the tide pattern (Recent News) */
+.section--tide { color: #e6ecf3; background: linear-gradient(rgba(62, 79, 102, 0.82), rgba(62, 79, 102, 0.82)), #3e4f66 url("/images/tides.svg") 50% -200px / 2880px 960px repeat; }
+.section--tide .section__title { color: #ffffff; }
 .section__title { margin: 0 0 1.5rem; font-size: 1.75rem; }
 #about { padding-top: 2.5rem; }
 @media (min-width: 52rem) {
@@ -409,13 +412,9 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 .ibtn--go:hover, .ibtn--go:focus-visible { background: var(--link-underline); color: #ffffff; }
 
 /* ---------- Recent News ---------- */
-/* Slate cards on the tidal wave pattern (images/tides.svg, drawn by
-   wave_patterns.py --tidal --web; each card covers about half a day). Each card shows the next slice of the same pattern, offset
-   by one card width plus the gap, so the row reads as one sheet of waves seen
-   through windows. The text half of each card gets a slate wash for legibility. */
+/* Glassy slate cards on the full-width tide band (.section--tide, images/tides.svg). */
 .news { container-type: inline-size; }
 .news-item {
-  --card-w: calc((100cqw - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
   position: relative;
   display: flex;
   flex-direction: column;
@@ -423,20 +422,10 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
   overflow: hidden;
   padding: 1.3rem 1.4rem 1.5rem;
   color: #e6ecf3;
-  /* 90% slate so a little of the pale section shows through; the wash under the text
-     brings body copy to >= 5:1 contrast */
-  background-color: rgba(62, 79, 102, 0.9);
-  background-image:
-    linear-gradient(to bottom, rgba(62, 79, 102, 0) 0, rgba(62, 79, 102, 0.35) 5.5rem, rgba(62, 79, 102, 0.6) 9rem),
-    url("/images/tides-cards.svg");   /* same pattern as tides.svg, lines at 65% instead of 80% */
-  background-size: 100% 100%, 2880px 960px;
-  background-repeat: no-repeat, repeat;
-  background-position: 0 0, calc(var(--i, 0) * -1 * (var(--card-w) + var(--gap))) -260px;
+  /* darker slate glass over the band's tide pattern, so the waves run behind every card as one sheet */
+  background: rgba(34, 50, 74, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.18);
 }
-.news-item:nth-child(2) { --i: 1; }  .news-item:nth-child(3) { --i: 2; }
-.news-item:nth-child(4) { --i: 3; }  .news-item:nth-child(5) { --i: 4; }
-.news-item:nth-child(6) { --i: 5; }  .news-item:nth-child(7) { --i: 6; }
-.news-item:nth-child(8) { --i: 7; }  .news-item:nth-child(9) { --i: 8; }
 /* sunset stripe along the top edge */
 .news-item::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, #f05a1a, #f28c38 40%, #ffc78a); }
 .news-item__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; }
