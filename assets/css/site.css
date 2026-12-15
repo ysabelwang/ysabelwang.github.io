@@ -514,9 +514,15 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
   -webkit-mask-image: linear-gradient(to right, var(--fade-l), #000 2.5rem, #000 calc(100% - 2.5rem), var(--fade-r));
   mask-image: linear-gradient(to right, var(--fade-l), #000 2.5rem, #000 calc(100% - 2.5rem), var(--fade-r));
 }
-.carousel__controls { display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 1rem; }
+/* Arrows float over the row's left and right edges, centered on the cards, taking
+   no space of their own. Each straddles a card edge so it only covers the card's
+   padding, never its text. Faint until hovered or focused; hidden at the end
+   they can't go further toward, and on touch screens, where swiping is the way. */
+.carousel__controls { position: absolute; inset: 0; pointer-events: none; }
 .carousel__controls[hidden] { display: none; }
 .carousel__btn {
+  position: absolute;
+  top: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -527,14 +533,21 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
   border-radius: 50%;
   background: var(--card);
   color: var(--heading);
+  box-shadow: 0 2px 10px rgba(34, 50, 74, 0.18);
   cursor: pointer;
-  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  pointer-events: auto;
+  opacity: 0.6;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.15s, background-color 0.15s, color 0.15s, border-color 0.15s;
 }
+.carousel__btn[data-dir="-1"] { left: 0; }
+.carousel__btn[data-dir="1"] { left: 100%; }
 .carousel__btn svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.carousel__btn:hover:not(:disabled) { background: var(--link-underline); border-color: var(--link-underline); color: #ffffff; }
+.carousel__btn:hover, .carousel__btn:focus-visible { opacity: 0.95; }
+.carousel__btn:hover { background: var(--link-underline); border-color: var(--link-underline); color: #ffffff; }
 .carousel__btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.carousel__btn:disabled { opacity: 0.4; cursor: default; }
-.section--alt .carousel__btn { border-color: #c9d3de; }
+.carousel__btn:disabled { visibility: hidden; }
+@media (hover: none) and (pointer: coarse) { .carousel__controls { display: none; } }
 
 /* ---------- Data ---------- */
 .data-card { max-width: 46rem; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem; }
