@@ -401,8 +401,8 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem 2.5rem;
+  justify-content: flex-start;   /* icons sit right after "Get in touch"; wrap below it on narrow screens */
+  gap: 1.25rem 1.5rem;
 }
 .site-footer__title { margin: 0; font-size: 1.5rem; font-weight: 700; }
 .contact-icons { display: flex; flex-wrap: nowrap; gap: 0.25rem; list-style: none; margin: 0 0 0 -0.6rem; padding: 0; }
