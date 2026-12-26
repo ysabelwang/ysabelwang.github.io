@@ -12,7 +12,7 @@ home: true
         <h1 class="hero__name">Ysabel Wang</h1>
         <p class="hero__subtitle">{{ site.owner.subtitle }} &middot; {{ site.owner.affiliation | replace: '-', '&#8209;' }}</p>
       </div>
-      <a class="button" href="/files/ywang_cv.pdf"><span class="button__long">Download </span>CV</a>
+      <a class="button" href="#contact">Get in touch</a>
     </div>
   </div>
 </section>
@@ -212,6 +212,38 @@ home: true
       <button type="button" class="carousel__btn" data-dir="1" aria-controls="talks-track" aria-label="Next presentations"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     </div>
+  </div>
+</section>
+
+<section class="section section--tide" id="contact">
+  <div class="wrap">
+    <h2 class="section__title">Get in touch</h2>
+    <ul class="contact-cards">
+      <li><a class="contact-card" href="mailto:{{ site.owner.email }}">
+        <span class="contact-card__icon"><i class="icon-mail" aria-hidden="true"></i></span>
+        <span class="contact-card__text"><strong class="contact-card__label">Email</strong><span class="contact-card__detail">{{ site.owner.email }}</span></span>
+      </a></li>
+      <li><a class="contact-card" href="{{ site.owner.scholar }}" target="_blank" rel="noopener">
+        <span class="contact-card__icon"><i class="ai ai-google-scholar" aria-hidden="true"></i></span>
+        <span class="contact-card__text"><strong class="contact-card__label">Google Scholar</strong><span class="contact-card__detail">Ysabel Wang</span></span>
+      </a></li>
+      <li><a class="contact-card" href="https://orcid.org/{{ site.owner.orcid }}" target="_blank" rel="noopener">
+        <span class="contact-card__icon"><i class="ai ai-orcid" aria-hidden="true"></i></span>
+        <span class="contact-card__text"><strong class="contact-card__label">ORCID</strong><span class="contact-card__detail">{{ site.owner.orcid }}</span></span>
+      </a></li>
+      <li><a class="contact-card" href="https://github.com/{{ site.owner.github }}" target="_blank" rel="noopener">
+        <span class="contact-card__icon"><i class="icon-github" aria-hidden="true"></i></span>
+        <span class="contact-card__text"><strong class="contact-card__label">GitHub</strong><span class="contact-card__detail">{{ site.owner.github }}</span></span>
+      </a></li>
+      <li><a class="contact-card" href="https://linkedin.com/in/{{ site.owner.linkedin }}" target="_blank" rel="noopener">
+        <span class="contact-card__icon"><i class="icon-linkedin" aria-hidden="true"></i></span>
+        <span class="contact-card__text"><strong class="contact-card__label">LinkedIn</strong><span class="contact-card__detail">{{ site.owner.linkedin }}</span></span>
+      </a></li>
+      <li><a class="contact-card" href="/files/ywang_cv.pdf" target="_blank" rel="noopener">
+        <span class="contact-card__icon"><i class="ai ai-cv" aria-hidden="true"></i></span>
+        <span class="contact-card__text"><strong class="contact-card__label">CV</strong><span class="contact-card__detail">PDF</span></span>
+      </a></li>
+    </ul>
   </div>
 </section>
 
